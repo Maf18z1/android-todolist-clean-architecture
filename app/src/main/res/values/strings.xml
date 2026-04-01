@@ -1,5 +1,19 @@
 <resources>
     <string name="app_name">TodoList</string>
     <string name="back_button_content_description">Назад</string>
-    <string name="checkbox_content_description">Чекбокс задачи</string>
+    <string name="delete_button_content_description">Удалить</string>
+    <string name="edit_button_content_description">Редактировать</string>
+    <string name="add_task">Добавить задачу</string>
+    <string name="new_task">Новая задача</string>
+    <string name="edit_task">Редактировать задачу</string>
+    <string name="task_title">Название задачи</string>
+    <string name="task_description">Описание (опционально)</string>
+    <string name="cancel">Отмена</string>
+    <string name="save_task">Сохранить задачу</string>
+    <string name="delete_task">Удалить задачу</string>
+    <string name="confirm_delete">Вы уверены, что хотите удалить эту задачу?</string>
+    <string name="select_color">Выбрать цвет</string>
+    <string name="color_green">Зелёный</string>
+    <string name="color_gray">Серый</string>
+    <string name="color_blue">Синий</string>
 </resources>

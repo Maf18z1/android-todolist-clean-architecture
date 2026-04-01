@@ -6,8 +6,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.todolist.domain.model.TodoItem
 
@@ -15,13 +14,21 @@ import com.example.todolist.domain.model.TodoItem
 fun TodoItemComponent(
     todo: TodoItem,
     onToggle: (Int) -> Unit,
-    onClick: (TodoItem) -> Unit
+    onClick: () -> Unit,
+    isColorEnabled: Boolean
 ) {
+    val cardColor = if (todo.isCompleted && isColorEnabled) {
+        Color(0xFFE8F5E9)
+    } else {
+        MaterialTheme.colorScheme.surfaceVariant
+    }
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 4.dp)
-            .clickable { onClick(todo) }
+            .clickable { onClick() },
+        colors = CardDefaults.cardColors(containerColor = cardColor)
     ) {
         Row(
             modifier = Modifier
@@ -31,10 +38,8 @@ fun TodoItemComponent(
         ) {
             Checkbox(
                 checked = todo.isCompleted,
-                onCheckedChange = { onToggle(todo.id) },
-                modifier = Modifier.semantics {
-                    contentDescription = "Чекбокс задачи: ${todo.title}"
-                }
+                onCheckedChange = { onToggle(todo.id.toInt()) },
+                modifier = Modifier
             )
             Column(
                 modifier = Modifier
@@ -48,7 +53,8 @@ fun TodoItemComponent(
                 Text(
                     text = todo.description,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                    maxLines = 1
                 )
             }
         }
